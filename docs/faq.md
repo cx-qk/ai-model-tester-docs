@@ -12,11 +12,11 @@ No login is required for the chat-reply detector. Open the detector, copy the pr
 
 No for the chat-reply detector. You can test a model in any chat interface by pasting its replies, even if you do not have API access.
 
-The API endpoint tester and API connection check are for developers who want to test an endpoint. Those tools use the endpoint URL, model ID, and API key you provide.
+The API endpoint tester and API connection check are for developers who want to test an endpoint. Both use the site proxy to forward your key to your chosen endpoint. A fingerprint test also sends the requested model ID and test prompts. [See what each tool sends and saves](privacy-and-data.md).
 
 ### How accurate is the detector?
 
-The project reports detection accuracy of **up to 95%+**. Actual accuracy depends on the quality and completeness of replies, whether the exact model version is in the reference library, and whether chat settings match. Repeat tests and compare runs before drawing conclusions.
+In the December 2026 benchmark, the correct model ranked first in **152 of 166 completed three-reply tests (91.6%)** and in the top three in **163 of 166 (98.2%)**. The evaluation allowed retries. [See the results, including incomplete tests and first attempts](evaluation.md).
 
 ### Can it tell if a reseller or aggregator API is substituting a model?
 

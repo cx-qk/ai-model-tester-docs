@@ -35,7 +35,7 @@ If a reply ends early, open a fresh chat, send the prompt again, and wait for th
 
 ## Test an API endpoint
 
-Use this when you have an API endpoint, a key, and the model ID you want to check.
+Have your endpoint URL, API key and model ID ready. The [site proxy](privacy-and-data.md) forwards your key and requests to the endpoint. Your browser scores the replies.
 
 1. Open the [API tester](https://aimodeltester.com/api-key-tester).
 2. Enter the **endpoint URL**, **API key**, and **model ID** or deployment alias.

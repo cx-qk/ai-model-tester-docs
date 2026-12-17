@@ -18,12 +18,12 @@ Free to use. No login required. The chat-reply detector needs no API key.
 
 ## Highlights
 
-- **Up to 95%+ detection accuracy**, as reported by the project. Actual accuracy depends on reply quality, provider settings, and whether the tested model version is covered by the reference library.
+- **91.6% Top-1 and 98.2% Top-3 accuracy** on [166 completed three-reply tests](#detection-accuracy) covering 82 model versions. [Check every result](docs/benchmark-2026-12-14.csv).
 - **Free, no login, no API key needed** for the chat-reply detector. Copy the prompts, send them in a fresh chat, and paste the replies.
 - **Three replies are enough** for a full test. One or two replies can produce a partial ranking with **Force detection**.
 - **More than a model-name check.** Reply patterns are scored for number frequency, position, and order rather than trusting the advertised model ID.
 - **Private by design for chat tests.** Reference data is downloaded and replies are scored in your browser; replies remain in the current tab's temporary state and are cleared on reload.
-- **Browser-side API endpoint testing** for developers who have their own endpoint, model ID, and key.
+- **API testing** uses the site proxy to collect replies. Your browser scores them locally.
 
 ## Tools
 
@@ -64,17 +64,27 @@ The detector compares those features with reference replies from known model ver
 
 The reference library contained **83 model versions across 16 families and 3,565 reference replies** when this document was prepared. Coverage changes as new models are added. See the [Sample Library](https://aimodeltester.com/models) for the live list.
 
-## Accuracy and limitations
+## Detection accuracy
 
-- The project reports detection accuracy of **up to 95%+**. This is not a guarantee for every model, provider, or test run.
-- Results depend on complete replies, matching chat settings, and whether the exact model version is in the reference bank.
-- Closely related versions can trade places. If the exact model is absent, the closest listed model can rank first.
-- The result is a fingerprint-based estimate, not proof of a provider's internal routing or intent. Use three complete replies and repeat the test before drawing conclusions.
-- Partial replies or replies produced by code may be rejected as insufficient evidence.
+In the December 14, 2026 benchmark, the detector ranked the recorded model version first in **152 of 166 completed tests (91.6%)**. It placed that version in the first three in **163 of 166 (98.2%)**.
+
+We replayed the same 166 groups with one, two and three accepted replies. Each test compared 83 candidates. A rejected sequence counted as a miss.
+
+| Replies used | Correct first choice (Top 1) | Correct within first three (Top 3) |
+| --- | ---: | ---: |
+| First | 132/166 (79.5%) | 153/166 (92.2%) |
+| First two | 146/166 (88.0%) | 159/166 (95.8%) |
+| All three | 152/166 (91.6%) | 163/166 (98.2%) |
+
+The benchmark allowed retries. Two of the 168 planned groups never produced three usable replies. Including both as misses gives **152/168 (90.5%)** for Top 1. On first attempts alone, 101 groups had three usable replies and 88 of the 168 planned groups returned a correct first choice.
+
+[Review the evaluation method](docs/evaluation.md) · [Inspect all 168 groups](docs/benchmark-2026-12-14.csv)
 
 ## Privacy
 
-For chat-reply tests, AI Model Tester downloads reference data and scores the pasted replies in your browser. The replies stay in the current tab's temporary state and are cleared when you reload the page. API tests send requests from your browser directly to the endpoint you choose.
+- **Pasted replies** stay in the current tab. Your browser extracts the features and ranks the models. Reloading clears the replies.
+- **API tools** send your API key and request to the AI Model Tester proxy, which forwards them to the public HTTPS endpoint you select. The browser scores fingerprint tests locally. The proxy code does not save API keys, request bodies or replies.
+- **API Playground** saves connections, API keys and chats in this browser’s local storage. See [Privacy and data handling](docs/privacy-and-data.md) for removal instructions.
 
 Read the official [Privacy Policy](https://aimodeltester.com/privacy) and [Terms of Use](https://aimodeltester.com/terms) for the full details.
 
@@ -82,13 +92,14 @@ Read the official [Privacy Policy](https://aimodeltester.com/privacy) and [Terms
 
 - [Quick start](docs/quick-start.md)
 - [How it works](docs/how-it-works.md)
+- [Benchmark and verification](docs/evaluation.md)
 - [FAQ](docs/faq.md)
 - [Privacy and data handling](docs/privacy-and-data.md)
 - [Official documentation](https://aimodeltester.com/docs)
 
 ## Repository scope
 
-This is the public documentation repository for AI Model Tester. It contains the project overview and basic guides only. The hosted application and its full implementation are available at [aimodeltester.com](https://aimodeltester.com/). The documentation in this repository is open source under the [MIT License](LICENSE).
+This is the public documentation repository for AI Model Tester. It contains the project overview, guides and benchmark results. The hosted application and its full implementation are available at [aimodeltester.com](https://aimodeltester.com/). The documentation in this repository is open source under the [MIT License](LICENSE).
 
 ## Credits and acknowledgements
 
