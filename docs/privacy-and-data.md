@@ -9,17 +9,21 @@ This page summarizes the public behavior described on the AI Model Tester websit
 - Reloading the page clears the replies and generates new prompts.
 - The chat product you copied the replies from handles the original conversation under its own privacy settings.
 
-## API endpoint tester
+## How API requests travel
 
-- API endpoint tests connect from your browser to the endpoint you configure.
-- You provide the endpoint URL, model ID, and API key needed for that test.
-- Use your own keys only for services you are authorized to test.
+**Browser → AI Model Tester proxy → your chosen HTTPS endpoint.** The proxy receives the API key and request, forwards them to the endpoint and streams the response back. The proxy code does not save keys, request bodies or replies. The endpoint operator processes the request under its own policies.
 
-## API connection check
+| Tool | What the proxy forwards | What the browser keeps |
+| --- | --- | --- |
+| API Model Tester | The key and a model-list request, or the key, model ID and test prompts for detection | Connection settings, key and replies in temporary tab memory. Refresh to clear them. |
+| API Key Check | The key and a model-list request, with no generation prompts | The key in the open form. The tool does not save it to browser storage. |
+| API Playground | The key, model ID, relevant chat messages and any included attachments or tool results | Saved connections, keys and chats in local storage. |
 
-- API Key Check forwards your key through the site's proxy to fetch the model list from the provider.
-- According to the site, the key is not saved.
-- Do not paste keys into untrusted third-party pages.
+The browser computes the fingerprint and ranking for both pasted replies and API tests. When a match is found, the site counts the test mode and top model ID. These counters exclude the key, endpoint URL, prompts and replies.
+
+## Removing Playground data
+
+Delete a provider in **Settings → Models** to remove its connection and saved key. Use **Delete chat** to remove a conversation and its saved images. Clearing the site's browser data also removes local usage records.
 
 ## Links
 

@@ -32,16 +32,11 @@ The reference library contains replies from known model versions to the standard
 
 At the time of writing, the [Sample Library](https://aimodeltester.com/models) listed **83 model versions across 16 families and 3,565 reference replies**. The library changes as new models are added. Always compare results alongside the reference bank date shown on the site.
 
-## Accuracy and limits
+## Detection accuracy
 
-The project reports detection accuracy of **up to 95%+**. Accuracy is not guaranteed for every provider or model. Results depend on:
+On the same 166 completed test groups, the detector ranked the recorded version first in **132 tests with one reply**, **146 with two** and **152 with three**. The last figure gives a Top-1 accuracy of **91.6%**. The correct model appeared among the first three candidates in **163 tests (98.2%)**.
 
-- reply quality and completeness;
-- matching sampling settings and chat context;
-- whether the exact model version is present in the reference library;
-- how closely related versions behave.
-
-Closely related versions can trade places in the ranking. If the exact model is missing, a similar model in the library can appear first. A fingerprint result is therefore best treated as an estimate: repeat the test with three complete replies before drawing conclusions, and use provider logs or routing information when you need certainty about a specific deployment.
+A confidence percentage describes one ranking. Accuracy counts correct results across a test set with recorded model labels. The [benchmark report](evaluation.md) separates completed tests, retries and first attempts. The [group results](benchmark-2026-12-14.csv) include all 168 planned tests.
 
 ## Provenance and credits
 
